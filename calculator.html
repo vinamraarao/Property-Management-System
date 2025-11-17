@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Hub - Mortgage Calculator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <h1>Real Estate Hub</h1>
+        <nav class="main-nav">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="agents.html">Agents</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <nav class="auth-nav">
+            <a href="Login type.html">Login</a>
+            <a href="Register type.html">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="calculator">
+            <h2>Mortgage Calculator</h2>
+            <form id="mortgage-form" class="calculator-form">
+                <div class="input-group">
+                    <label>Loan Amount (₹):
+                        <input type="number" id="loan-amount-text" min="100000" max="10000000" step="10000" value="1000000" required aria-label="Loan amount">
+                        <input type="range" id="loan-amount" min="100000" max="10000000" step="10000" value="1000000" aria-label="Loan amount slider">
+                        <span class="range-value">₹<span id="loan-amount-value">1000000</span></span>
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (%):
+                        <input type="number" id="interest-rate-text" min="0" max="10" step="0.01" value="3.5" required aria-label="Interest rate">
+                        <input type="range" id="interest-rate" min="0" max="10" step="0.01" value="3.5" aria-label="Interest rate slider">
+                        <span class="range-value"><span id="interest-rate-value">3.5</span>%</span>
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label>Loan Term (years):
+                        <input type="number" id="loan-term-text" min="1" max="30" step="1" value="15" required aria-label="Loan term">
+                        <input type="range" id="loan-term" min="1" max="30" step="1" value="15" aria-label="Loan term slider">
+                        <span class="range-value"><span id="loan-term-value">15</span> years</span>
+                    </label>
+                </div>
+                <button type="submit" class="cta">Calculate</button>
+            </form>
+            <div id="monthly-payment" class="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="agents.html">Agents</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>123 Real Estate Ave, New York, NY</p>
+                <p>Email: <a href="mailto:contact@realestatehub.com">contact@realestatehub.com</a></p>
+                <p>Phone: (123) 456-7890</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Real Estate Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

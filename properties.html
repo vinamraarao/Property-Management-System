@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Hub - Properties</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+    <header>
+        <h1>Real Estate Hub</h1>
+        <nav class="main-nav">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="agents.html">Agents</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <nav class="auth-nav">
+            <a href="Login type.html">Login</a>
+            <a href="Register type.html">Register</a>
+        </nav>
+    </header>
+    <main>
+        <section id="properties">
+            <h2>Manage Properties</h2>
+            <form id="property-form" class="property-form">
+                <div class="form-column">
+                    <label>Location: <input type="text" id="property-location" required aria-required="true"></label>
+                    <label>Type: <input type="text" id="property-type" required aria-required="true"></label>
+                    <label>Price: <input type="number" id="property-price" required min="0" aria-required="true"></label>
+                    <label>Smart Home: <input type="checkbox" id="property-smart" aria-label="Smart home feature"></label>
+                </div>
+                <div class="form-column">
+                    <div class="image-input-group">
+                        <label>Image Source:</label>
+                        <label><input type="radio" name="image-source" value="upload" checked aria-label="Upload image"> Upload Image (PNG/JPEG)</label>
+                        <label><input type="radio" name="image-source" value="url" aria-label="Image URL"> Image URL</label>
+                        <input type="file" id="property-image-file" accept="image/png,image/jpeg" aria-label="Upload property image">
+                        <input type="url" id="property-image-url" placeholder="https://example.com/image.jpg" style="display: none;" aria-label="Property image URL">
+                    </div>
+                    <img id="image-preview" src="" alt="Image Preview" style="display: none; max-width: 200px; margin-top: 1rem;">
+                    <label>Virtual Tour URL: <input type="url" id="property-tour" aria-label="YouTube virtual tour"></label>
+                    <label>Description: <textarea id="property-desc" required aria-required="true"></textarea></label>
+                </div>
+                <input type="hidden" id="property-id">
+                <button type="submit" class="cta">Add/Update Property</button>
+            </form>
+            <div class="filter-bar">
+                <input type="text" id="properties-search" placeholder="Search properties..." oninput="searchTable('properties-table', this.value)" aria-label="Search properties">
+                <select id="filter-type" onchange="filterTable('properties-table', this.value, 2)" aria-label="Filter by type">
+                    <option value="">All Types</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="House">House</option>
+                    <option value="Condo">Condo</option>
+                </select>
+            </div>
+            <table id="properties-table" aria-label="Properties list">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable('properties-table', 0)">ID &#x21C5;</th>
+                        <th onclick="sortTable('properties-table', 1)">Location &#x21C5;</th>
+                        <th onclick="sortTable('properties-table', 2)">Type &#x21C5;</th>
+                        <th onclick="sortTable('properties-table', 3)">Price &#x21C5;</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="agents.html">Agents</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>123 Real Estate Ave, New York, NY</p>
+                <p>Email: <a href="mailto:contact@realestatehub.com">contact@realestatehub.com</a></p>
+                <p>Phone: (123) 456-7890</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Real Estate Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="property-modal" class="modal" role="dialog">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()" aria-label="Close">&times;</span>
+            <img id="modal-image" src="" alt="Property Image" loading="lazy">
+            <p id="modal-location"></p>
+            <p id="modal-type"></p>
+            <p id="modal-price"></p>
+            <p id="modal-smart"></p>
+            <p id="modal-desc"></p>
+            <div id="modal-map" style="height: 300px;"></div>
+            <iframe id="modal-tour" width="100%" height="315" src="" frameborder="0" allowfullscreen></iframe>
+            <button class="cta" onclick="inquireProperty()">Inquire Now</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/map.js"></script>

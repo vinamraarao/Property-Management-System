@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Hub - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body id="home">
+    <header>
+        <h1>Real Estate Hub</h1>
+        <nav class="main-nav">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="agents.html">Agents</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <nav class="auth-nav">
+            <a href="Login type.html">Login</a>
+            <a href="Register type.html">Register</a>
+        </nav>
+    </header>
+    <main>
+        <section id="hero">
+            <h2>Find Your Dream Home</h2>
+            <p>Explore the best properties across the globe.</p>
+            <a href="properties.html" class="cta">Browse Properties</a>
+        </section>
+        <section id="featured">
+            <h2>Featured Properties</h2>
+            <div class="filter-form">
+                <div class="filter-group">
+                    <input type="text" id="home-location" placeholder="Filter by Location" aria-label="Filter by location" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <select id="home-type" aria-label="Filter by type" class="filter-input">
+                        <option value="">All Types</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="House">House</option>
+                        <option value="Condo">Condo</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="number" id="home-min-price" placeholder="Min Price (₹)" aria-label="Minimum price" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <input type="number" id="home-max-price" placeholder="Max Price (₹)" aria-label="Maximum price" class="filter-input">
+                </div>
+                <div class="filter-group checkbox-group">
+                    <label><input type="checkbox" id="home-smart"> Smart Homes Only</label>
+                </div>
+                <button class="cta" onclick="filterProperties()">Apply Filters</button>
+            </div>
+            <div id="featured-properties" class="grid"></div>
+            <p id="last-updated">Last Updated: <span id="last-updated-time"></span></p>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="agents.html">Agents</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="Login type.html">Login</a></li>
+                    <li><a href="Register type.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>123 Real Estate Ave, New York, NY</p>
+                <p>Email: <a href="mailto:contact@realestatehub.com">contact@realestatehub.com</a></p>
+                <p>Phone: (123) 456-7890</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Real Estate Hub. All rights reserved.</p>
+        </div>
+    </footer>
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modal-image" src="" alt="Property Image">
+            <h3 id="modal-title"></h3>
+            <p id="modal-location"></p>
+            <p id="modal-type"></p>
+            <p id="modal-price"></p>
+            <p id="modal-smart"></p>
+            <p id="modal-desc"></p>
+            <iframe id="modal-tour" width="560" height="315" frameborder="0" allowfullscreen></iframe>
+            <div id="modal-map" style="height: 300px; width: 100%;"></div>
+            <button class="cta" onclick="inquireProperty()">Inquire Now</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+</body>
+</html>
